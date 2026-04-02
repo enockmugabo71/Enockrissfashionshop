@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enockriss Fashion</title>
+
+<style>
+* {margin:0; padding:0; box-sizing:border-box; font-family:sans-serif;}
+
+body {
+  background:#0d0d0d;
+  color:#fff;
+}
+
+/* NAV */
+header {
+  display:flex;
+  justify-content:space-between;
+  padding:20px 40px;
+  background:#000;
+  position:sticky;
+  top:0;
+}
+
+header h1 {color:gold;}
+
+nav a {
+  margin-left:20px;
+  color:#fff;
+  text-decoration:none;
+}
+
+/* HERO */
+.hero {
+  height:90vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+  url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d') center/cover;
+}
+
+.hero h2 {
+  font-size:50px;
+}
+
+.btn {
+  margin-top:20px;
+  padding:12px 25px;
+  background:gold;
+  color:#000;
+  border:none;
+  cursor:pointer;
+  font-weight:bold;
+  border-radius:5px;
+}
+
+/* PRODUCTS */
+.products {
+  padding:60px 40px;
+  text-align:center;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+  gap:25px;
+  margin-top:30px;
+}
+
+.card {
+  background:#1a1a1a;
+  border-radius:10px;
+  overflow:hidden;
+  transition:0.3s;
+}
+
+.card:hover {
+  transform:translateY(-10px);
+}
+
+.card img {
+  width:100%;
+  height:250px;
+  object-fit:cover;
+}
+
+.card-content {
+  padding:15px;
+}
+
+.price {
+  color:gold;
+  margin:10px 0;
+}
+
+/* TESTIMONIAL */
+.testimonials {
+  padding:60px 20px;
+  background:#111;
+  text-align:center;
+}
+
+.testimonial {
+  max-width:500px;
+  margin:20px auto;
+  font-style:italic;
+}
+
+/* FOOTER */
+footer {
+  text-align:center;
+  padding:30px;
+  background:#000;
+}
+
+/* WHATSAPP FLOAT */
+.whatsapp {
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  color:#fff;
+  padding:15px;
+  border-radius:50%;
+  font-size:20px;
+  text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Enockriss</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#products">Shop</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h2>Luxury Style Starts Here</h2>
+    <button class="btn" onclick="scrollToProducts()">Shop Now</button>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <h2>Featured Collection</h2>
+  <div class="grid" id="productList"></div>
+</section>
+
+<section class="testimonials">
+  <h2>What Clients Say</h2>
+  <div class="testimonial">"Best fashion brand I've ever bought from!"</div>
+  <div class="testimonial">"High quality clothes and fast delivery."</div>
+</section>
+
+<footer id="contact">
+  <p>WhatsApp: +258 XXX XXX XXX</p>
+  <p>© 2026 Enockriss Fashion</p>
+</footer>
+
+<a class="whatsapp" id="waBtn" target="_blank">💬</a>
+
+<script>
+const products = [
+  {
+    name:"Premium Shirt",
+    price:"$25",
+    img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab"
+  },
+  {
+    name:"Luxury Jacket",
+    price:"$60",
+    img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246"
+  },
+  {
+    name:"Designer Shoes",
+    price:"$80",
+    img:"https://images.unsplash.com/photo-1549298916-b41d501d3772"
+  }
+];
+
+const list = document.getElementById("productList");
+
+products.forEach(p=>{
+  const div=document.createElement("div");
+  div.className="card";
+  div.innerHTML=`
+    <img src="${p.img}">
+    <div class="card-content">
+      <h3>${p.name}</h3>
+      <p class="price">${p.price}</p>
+      <button class="btn" onclick="order('${p.name}')">Order Now</button>
+    </div>
+  `;
+  list.appendChild(div);
+});
+
+function scrollToProducts(){
+  document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+
+function order(product){
+  const phone="258XXXXXXXXX"; // shyiramo numero yawe
+  const msg=`Hello, I want to order ${product}`;
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`);
+}
+
+// WhatsApp floating button
+document.getElementById("waBtn").href =
+"https://wa.me/258XXXXXXXXX";
+</script>
+
+</body>
+</html>
